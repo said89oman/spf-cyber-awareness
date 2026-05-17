@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>الاختبار التوعوي للأمن السيبراني – صندوق الحماية الاجتماعية</title>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- ===================== CSS ===================== -->
+  <style>
+    /* ── Design Tokens ── */
+    :root {
+      --clr-bg:          #f0f4f9;
+      --clr-surface:     #ffffff;
+      --clr-surface2:    #e8eef6;
+      --clr-primary:     #1a4a8a;
+      --clr-primary-lt:  #2563b8;
+      --clr-accent:      #0d9488;
+      --clr-accent-lt:   #14b8a6;
+      --clr-danger:      #dc2626;
+      --clr-success:     #16a34a;
+      --clr-warn:        #d97706;
+      --clr-text:        #1e293b;
+      --clr-muted:       #64748b;
+      --clr-border:      #cbd5e1;
+      --radius:          16px;
+      --radius-sm:       10px;
+      --shadow:          0 4px 24px rgba(26,74,138,.10);
+      --shadow-card:     0 2px 12px rgba(26,74,138,.08);
+      --transition:      .3s cubic-bezier(.4,0,.2,1);
+      --font:            'IBM Plex Sans Arabic', sans-serif;
+    }
+
+    /* ── Reset ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font);
+      background: var(--clr-bg);
+      color: var(--clr-text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* ── Decorative top band ── */
+    body::before {
+      content: '';
+      display: block;
+      width: 100%;
+      height: 6px;
+      background: linear-gradient(90deg, var(--clr-primary) 0%, var(--clr-accent) 100%);
+      flex-shrink: 0;
+    }
+
+    /* ── Header ── */
+    .site-header {
+      width: 100%;
+      background: var(--clr-surface);
+      border-bottom: 1px solid var(--clr-border);
+      padding: 14px 32px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      box-shadow: var(--shadow-card);
+    }
+    .header-logo {
+      width: 46px;
+      height: 46px;
+      background: linear-gradient(135deg, var(--clr-primary) 0%, var(--clr-primary-lt) 100%);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .header-logo svg { width: 26px; height: 26px; fill: #fff; }
+    .header-text h1 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--clr-primary);
+      line-height: 1.3;
+    }
+    .header-text p {
+      font-size: .78rem;
+      color: var(--clr-muted);
+      font-weight: 400;
+    }
+
+    /* ── Main wrapper ── */
+    .main {
+      width: 100%;
+      max-width: 780px;
+      padding: 32px 16px 56px;
+      flex: 1;
+    }
+
+    /* ── Screen base ── */
+    .screen {
+      display: none;
+      animation: fadeUp .4s var(--transition) both;
+    }
+    .screen.active { display: block; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── Card ── */
+    .card {
+      background: var(--clr-surface);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 36px 40px;
+      border: 1px solid var(--clr-border);
+    }
+    @media (max-width: 520px) {
+      .card { padding: 24px 18px; }
+    }
+
+    /* ── Welcome screen ── */
+    .welcome-icon {
+      width: 80px; height: 80px;
+      background: linear-gradient(135deg, #e8eef6 0%, #d0e1f5 100%);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 24px;
+    }
+    .welcome-icon svg { width: 42px; height: 42px; }
+    .welcome-title {
+      text-align: center;
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--clr-primary);
+      margin-bottom: 10px;
+      line-height: 1.45;
+    }
+    .welcome-sub {
+      text-align: center;
+      font-size: .97rem;
+      color: var(--clr-muted);
+      line-height: 1.75;
+      max-width: 520px;
+      margin: 0 auto 28px;
+    }
+    .info-strip {
+      display: flex;
+      gap: 12px;
+      background: var(--clr-surface2);
+      border-radius: var(--radius-sm);
+      padding: 14px 18px;
+      margin-bottom: 28px;
+      flex-wrap: wrap;
+    }
+    .info-chip {
+      display: flex; align-items: center; gap: 6px;
+      font-size: .82rem; color: var(--clr-primary); font-weight: 500;
+    }
+    .info-chip svg { width: 16px; height: 16px; flex-shrink: 0; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 13px 28px;
+      border-radius: var(--radius-sm);
+      font-family: var(--font);
+      font-size: .97rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      transition: var(--transition);
+      text-decoration: none;
+      line-height: 1;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--clr-primary) 0%, var(--clr-primary-lt) 100%);
+      color: #fff;
+      box-shadow: 0 4px 16px rgba(26,74,138,.25);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(26,74,138,.3); }
+    .btn-primary:active { transform: translateY(0); }
+    .btn-secondary {
+      background: var(--clr-surface2);
+      color: var(--clr-primary);
+      border: 1.5px solid var(--clr-border);
+    }
+    .btn-secondary:hover { background: #dce8f5; border-color: var(--clr-primary-lt); }
+    .btn-sm { padding: 9px 18px; font-size: .88rem; }
+    .btn:disabled { opacity: .45; pointer-events: none; }
+
+    /* ── Progress bar ── */
+    .progress-wrap {
+      margin-bottom: 24px;
+    }
+    .progress-meta {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 8px;
+    }
+    .progress-label { font-size: .85rem; color: var(--clr-muted); font-weight: 500; }
+    .progress-count { font-size: .85rem; color: var(--clr-primary); font-weight: 700; }
+    .progress-track {
+      width: 100%; height: 8px;
+      background: var(--clr-surface2);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      border-radius: 99px;
+      background: linear-gradient(90deg, var(--clr-primary) 0%, var(--clr-accent) 100%);
+      transition: width .5s cubic-bezier(.4,0,.2,1);
+    }
+
+    /* ── Question card ── */
+    .question-badge {
+      display: inline-block;
+      background: var(--clr-primary);
+      color: #fff;
+      font-size: .78rem;
+      font-weight: 600;
+      padding: 3px 12px;
+      border-radius: 99px;
+      margin-bottom: 14px;
+    }
+    .question-text {
+      font-size: 1.12rem;
+      font-weight: 600;
+      color: var(--clr-text);
+      line-height: 1.65;
+      margin-bottom: 22px;
+    }
+    .options-grid {
+      display: grid;
+      gap: 11px;
+    }
+    .option-btn {
+      width: 100%;
+      text-align: right;
+      background: var(--clr-surface2);
+      border: 2px solid var(--clr-border);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+      font-family: var(--font);
+      font-size: .96rem;
+      font-weight: 500;
+      color: var(--clr-text);
+      cursor: pointer;
+      transition: var(--transition);
+      display: flex; align-items: center; gap: 12px;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .option-letter {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 30px; height: 30px; flex-shrink: 0;
+      border-radius: 8px;
+      background: var(--clr-border);
+      font-size: .82rem; font-weight: 700; color: var(--clr-primary);
+      transition: var(--transition);
+    }
+    .option-btn:hover:not(.selected):not(.answered) {
+      border-color: var(--clr-primary-lt);
+      background: #dce8f5;
+    }
+    .option-btn:hover:not(.selected):not(.answered) .option-letter {
+      background: var(--clr-primary);
+      color: #fff;
+    }
+    .option-btn.selected {
+      border-color: var(--clr-primary);
+      background: #dce8f5;
+    }
+    .option-btn.selected .option-letter {
+      background: var(--clr-primary); color: #fff;
+    }
+    .option-btn.correct {
+      border-color: var(--clr-success);
+      background: #f0fdf4;
+      color: var(--clr-success);
+      font-weight: 600;
+    }
+    .option-btn.correct .option-letter { background: var(--clr-success); color: #fff; }
+    .option-btn.wrong {
+      border-color: var(--clr-danger);
+      background: #fef2f2;
+      color: var(--clr-danger);
+    }
+    .option-btn.wrong .option-letter { background: var(--clr-danger); color: #fff; }
+    .option-btn.answered { cursor: default; }
+
+    /* Feedback chip */
+    .feedback-chip {
+      display: none;
+      margin-top: 14px;
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      font-size: .9rem;
+      font-weight: 600;
+      align-items: center;
+      gap: 8px;
+    }
+    .feedback-chip.show { display: flex; animation: fadeUp .3s both; }
+    .feedback-chip.correct { background: #f0fdf4; color: var(--clr-success); border: 1.5px solid #bbf7d0; }
+    .feedback-chip.wrong   { background: #fef2f2; color: var(--clr-danger); border: 1.5px solid #fecaca; }
+    .feedback-chip svg { width: 18px; height: 18px; flex-shrink: 0; }
+
+    /* ── Nav buttons ── */
+    .nav-row {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-top: 26px; gap: 10px; flex-wrap: wrap;
+    }
+    .nav-row .btn { min-width: 110px; }
+
+    /* ── Result screen ── */
+    .result-ring {
+      position: relative;
+      width: 150px; height: 150px;
+      margin: 0 auto 24px;
+    }
+    .result-ring svg { width: 150px; height: 150px; transform: rotate(-90deg); }
+    .result-ring .track { fill: none; stroke: var(--clr-surface2); stroke-width: 12; }
+    .result-ring .fill  {
+      fill: none; stroke-width: 12;
+      stroke-linecap: round;
+      stroke-dasharray: 408;
+      stroke-dashoffset: 408;
+      transition: stroke-dashoffset 1.2s cubic-bezier(.4,0,.2,1);
+    }
+    .result-ring-text {
+      position: absolute; inset: 0;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+    }
+    .result-score-num {
+      font-size: 2rem; font-weight: 700; color: var(--clr-primary); line-height: 1;
+    }
+    .result-score-denom {
+      font-size: .82rem; color: var(--clr-muted); font-weight: 500; margin-top: 2px;
+    }
+    .result-title { text-align: center; font-size: 1.3rem; font-weight: 700; color: var(--clr-primary); margin-bottom: 8px; }
+    .result-sub   { text-align: center; font-size: .95rem; color: var(--clr-muted); margin-bottom: 24px; }
+
+    .analysis-box {
+      border-radius: var(--radius-sm);
+      padding: 18px 20px;
+      font-size: .97rem;
+      font-weight: 500;
+      line-height: 1.65;
+      display: flex; gap: 12px; align-items: flex-start;
+      margin-bottom: 20px;
+    }
+    .analysis-box.high   { background: #f0fdf4; color: #15803d; border: 1.5px solid #bbf7d0; }
+    .analysis-box.medium { background: #fffbeb; color: #92400e; border: 1.5px solid #fde68a; }
+    .analysis-box.low    { background: #fef2f2; color: #991b1b; border: 1.5px solid #fecaca; }
+    .analysis-box svg    { width: 22px; height: 22px; flex-shrink: 0; margin-top: 2px; }
+
+    .privacy-note {
+      text-align: center;
+      font-size: .8rem;
+      color: var(--clr-muted);
+      line-height: 1.6;
+      background: var(--clr-surface2);
+      border-radius: var(--radius-sm);
+      padding: 12px 16px;
+      margin-top: 20px;
+    }
+    .privacy-note strong { color: var(--clr-primary); }
+
+    .result-actions {
+      display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 20px;
+    }
+
+    /* ── Footer ── */
+    .site-footer {
+      text-align: center;
+      padding: 18px;
+      font-size: .78rem;
+      color: var(--clr-muted);
+      border-top: 1px solid var(--clr-border);
+      width: 100%;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── Header ── -->
+  <header class="site-header">
+    <div class="header-logo">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path d="M12 1L3 5v6c0 5.25 3.75 10.15 9 11.33C17.25 21.15 21 16.25 21 11V5L12 1zm0 4l5 2.18V11c0 3.5-2.33 6.79-5 7.93-2.67-1.14-5-4.43-5-7.93V7.18L12 5z"/>
+      </svg>
+    </div>
+    <div class="header-text">
+      <h1>صندوق الحماية الاجتماعية</h1>
+      <p>سلطنة عُمان – الاختبار التوعوي للأمن السيبراني</p>
+    </div>
+  </header>
+
+  <!-- ── Main ── -->
+  <main class="main">
+
+    <!-- ════════ Screen 1: Welcome ════════ -->
+    <div id="screen-welcome" class="screen active">
+      <div class="card">
+        <div class="welcome-icon">
+          <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="24" cy="24" r="20" fill="#dce8f5"/>
+            <path d="M24 8L10 14v10c0 8.4 6 16.24 14 18.13C32 42.24 38 34.4 38 24V14L24 8z" fill="#1a4a8a" opacity=".2"/>
+            <path d="M24 10L12 15.5V24c0 7.7 5.4 14.9 12 16.7 6.6-1.8 12-8.97 12-16.7V15.5L24 10z" fill="#1a4a8a" opacity=".15"/>
+            <path d="M24 13L14 17.4V24c0 6.3 4.4 12.2 10 13.7 5.6-1.5 10-7.4 10-13.7V17.4L24 13z" fill="#2563b8"/>
+            <path d="M21 23l-2-2-1.5 1.5L21 26l7-7-1.5-1.5L21 23z" fill="white"/>
+          </svg>
+        </div>
+        <h2 class="welcome-title">الاختبار التوعوي للأمن السيبراني</h2>
+        <p class="welcome-sub">
+          اختبار توعوي مبسط مقدم لمراجعي صندوق الحماية الاجتماعية لرفع الوعي الرقمي وحماية البيانات الشخصية.
+        </p>
+
+        <div class="info-strip">
+          <div class="info-chip">
+            <svg viewBox="0 0 20 20" fill="currentColor"><path d="M9 2a1 1 0 000 2h2a1 1 0 100-2H9z"/><path fill-rule="evenodd" d="M4 5a2 2 0 012-2 3 3 0 003 3h2a3 3 0 003-3 2 2 0 012 2v11a2 2 0 01-2 2H6a2 2 0 01-2-2V5zm3 4a1 1 0 000 2h.01a1 1 0 100-2H7zm3 0a1 1 0 000 2h3a1 1 0 100-2h-3zm-3 4a1 1 0 100 2h.01a1 1 0 100-2H7zm3 0a1 1 0 100 2h3a1 1 0 100-2h-3z" clip-rule="evenodd"/></svg>
+            ١٠ أسئلة
+          </div>
+          <div class="info-chip">
+            <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clip-rule="evenodd"/></svg>
+            دقيقتان تقريبًا
+          </div>
+          <div class="info-chip">
+            <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clip-rule="evenodd"/></svg>
+            لا تُجمع أي بيانات
+          </div>
+          <div class="info-chip">
+            <svg viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            هدف توعوي فقط
+          </div>
+        </div>
+
+        <div style="text-align:center;">
+          <button class="btn btn-primary" onclick="startQuiz()">
+            <svg viewBox="0 0 20 20" fill="currentColor" width="18" height="18"><path fill-rule="evenodd" d="M10.293 15.707a1 1 0 010-1.414L14.586 10l-4.293-4.293a1 1 0 111.414-1.414l5 5a1 1 0 010 1.414l-5 5a1 1 0 01-1.414 0z" clip-rule="evenodd"/><path fill-rule="evenodd" d="M4.293 15.707a1 1 0 010-1.414L8.586 10 4.293 5.707a1 1 0 011.414-1.414l5 5a1 1 0 010 1.414l-5 5a1 1 0 01-1.414 0z" clip-rule="evenodd"/></svg>
+            ابدأ الاختبار
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ════════ Screen 2: Quiz ════════ -->
+    <div id="screen-quiz" class="screen">
+
+      <!-- Progress -->
+      <div class="progress-wrap">
+        <div class="progress-meta">
+          <span class="progress-label">التقدم في الاختبار</span>
+          <span class="progress-count" id="progress-text">١ / ١٠</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progress-fill" style="width:10%"></div>
+        </div>
+      </div>
+
+      <!-- Question card -->
+      <div class="card" id="question-card">
+        <div class="question-badge" id="q-badge">السؤال ١</div>
+        <p class="question-text" id="q-text"></p>
+        <div class="options-grid" id="options-grid"></div>
+
+        <div class="feedback-chip" id="feedback-chip">
+          <svg id="fb-icon" viewBox="0 0 20 20" fill="currentColor"></svg>
+          <span id="fb-text"></span>
+        </div>
+
+        <div class="nav-row">
+          <button class="btn btn-secondary btn-sm" id="btn-prev" onclick="prevQuestion()">
+            <svg viewBox="0 0 20 20" fill="currentColor" width="16" height="16"><path fill-rule="evenodd" d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+            السابق
+          </button>
+          <button class="btn btn-primary" id="btn-next" onclick="nextQuestion()" disabled>
+            التالي
+            <svg viewBox="0 0 20 20" fill="currentColor" width="16" height="16"><path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd"/></svg>
+          </button>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ════════ Screen 3: Result ════════ -->
+    <div id="screen-result" class="screen">
+      <div class="card">
+
+        <div class="result-ring" id="result-ring">
+          <svg viewBox="0 0 150 150">
+            <circle class="track" cx="75" cy="75" r="65"/>
+            <circle class="fill" id="ring-fill" cx="75" cy="75" r="65"/>
+          </svg>
+          <div class="result-ring-text">
+            <span class="result-score-num" id="score-num">0</span>
+            <span class="result-score-denom">من ١٠</span>
+          </div>
+        </div>
+
+        <h2 class="result-title" id="result-title">النتيجة</h2>
+        <p class="result-sub" id="result-sub">شكرًا لإتمامك الاختبار</p>
+
+        <div class="analysis-box" id="analysis-box" style="display:none;">
+          <svg id="analysis-icon" viewBox="0 0 20 20" fill="currentColor"></svg>
+          <span id="analysis-text"></span>
+        </div>
+
+        <div class="privacy-note">
+          <strong>ملاحظة:</strong> هذا الاختبار للتوعية فقط، ولا يتم جمع أو حفظ أي بيانات شخصية من المشاركين.
+        </div>
+
+        <div class="result-actions">
+          <button class="btn btn-primary" id="btn-analyse" onclick="showAnalysis()">
+            <svg viewBox="0 0 20 20" fill="currentColor" width="18" height="18"><path d="M2 11a1 1 0 011-1h2a1 1 0 011 1v5a1 1 0 01-1 1H3a1 1 0 01-1-1v-5zM8 7a1 1 0 011-1h2a1 1 0 011 1v9a1 1 0 01-1 1H9a1 1 0 01-1-1V7zM14 4a1 1 0 011-1h2a1 1 0 011 1v12a1 1 0 01-1 1h-2a1 1 0 01-1-1V4z"/></svg>
+            تحليل النتيجة
+          </button>
+          <button class="btn btn-secondary" onclick="restartQuiz()">
+            <svg viewBox="0 0 20 20" fill="currentColor" width="18" height="18"><path fill-rule="evenodd" d="M4 2a1 1 0 011 1v2.101a7.002 7.002 0 0111.601 2.566 1 1 0 11-1.885.666A5.002 5.002 0 005.999 7H9a1 1 0 010 2H4a1 1 0 01-1-1V3a1 1 0 011-1zm.008 9.057a1 1 0 011.276.61A5.002 5.002 0 0014.001 13H11a1 1 0 110-2h5a1 1 0 011 1v5a1 1 0 11-2 0v-2.101a7.002 7.002 0 01-11.601-2.566 1 1 0 01.61-1.276z" clip-rule="evenodd"/></svg>
+            إعادة الاختبار
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ── Footer ── -->
+  <footer class="site-footer">
+    صندوق الحماية الاجتماعية – سلطنة عُمان &nbsp;|&nbsp; الاختبار التوعوي للأمن السيبراني &nbsp;|&nbsp; جميع الحقوق محفوظة
+  </footer>
+
+  <!-- ===================== JavaScript ===================== -->
+  <script>
+    /* ── Data ── */
+    const questions = [
+      {
+        text: "ما هو أفضل كلمة مرور آمنة؟",
+        options: ["123456", "password", "Ahm@d2026!", "oman"],
+        correct: 2
+      },
+      {
+        text: "ماذا تفعل إذا وصلك رابط غريب عبر الرسائل؟",
+        options: ["أضغط عليه مباشرة", "أرسله للجميع", "أتأكد من مصدره قبل فتحه", "أحفظه لاحقًا"],
+        correct: 2
+      },
+      {
+        text: "لماذا يجب عدم مشاركة رمز التحقق (OTP)؟",
+        options: ["لأنه سري ويحمي الحساب", "لأنه غير مهم", "لأنه يستخدم مرة واحدة فقط", "لأنه يبطئ الهاتف"],
+        correct: 0
+      },
+      {
+        text: "أي من التالي يعتبر احتيالًا إلكترونيًا؟",
+        options: ["رسالة تطلب تحديث البيانات البنكية بشكل عاجل", "رسالة تهنئة بالعيد", "إشعار من تطبيق معروف", "رسالة من صديق"],
+        correct: 0
+      },
+      {
+        text: "ما فائدة التحقق بخطوتين؟",
+        options: ["تسريع الإنترنت", "حماية إضافية للحساب", "حذف الرسائل المزعجة", "تقليل مساحة الهاتف"],
+        correct: 1
+      },
+      {
+        text: "ماذا يعني عدم مشاركة بياناتك الشخصية مع الغرباء؟",
+        options: ["الحذر الرقمي", "ضعف الإنترنت", "تعطيل التطبيقات", "تحديث الهاتف"],
+        correct: 0
+      },
+      {
+        text: "أي من هذه المعلومات يجب عدم نشرها في مواقع التواصل؟",
+        options: ["لونك المفضل", "رقم البطاقة البنكية", "هوايتك", "نوع هاتفك"],
+        correct: 1
+      },
+      {
+        text: "ماذا تفعل عند استخدام جهاز عام؟",
+        options: ["أحفظ كلمة المرور", "أترك الحساب مفتوحًا", "أسجل الخروج بعد الانتهاء", "أشارك البيانات مع الآخرين"],
+        correct: 2
+      },
+      {
+        text: "ما الهدف من تحديث التطبيقات باستمرار؟",
+        options: ["تغيير شكل الهاتف فقط", "زيادة الحماية وإصلاح الثغرات", "حذف الصور", "تقليل البطارية"],
+        correct: 1
+      },
+      {
+        text: "إذا شككت أن حسابك تعرض للاختراق ماذا تفعل أولًا؟",
+        options: ["أتجاهل الأمر", "أغير كلمة المرور فورًا", "أحذف الهاتف", "أغلق الإنترنت فقط"],
+        correct: 1
+      }
+    ];
+
+    const letters = ['أ', 'ب', 'ج', 'د'];
+    const arabicNums = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
+
+    function toArabicNum(n) {
+      return String(n).split('').map(d => arabicNums[+d] ?? d).join('');
+    }
+
+    /* ── State ── */
+    let current = 0;
+    let answers = new Array(questions.length).fill(null); // null | index
+    let score   = 0;
+
+    /* ── Navigation helpers ── */
+    function showScreen(id) {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+    }
+
+    function startQuiz() {
+      current = 0;
+      answers = new Array(questions.length).fill(null);
+      score   = 0;
+      showScreen('screen-quiz');
+      renderQuestion();
+    }
+
+    function restartQuiz() {
+      document.getElementById('analysis-box').style.display = 'none';
+      document.getElementById('btn-analyse').style.display = '';
+      startQuiz();
+    }
+
+    /* ── Render ── */
+    function renderQuestion() {
+      const q = questions[current];
+      const total = questions.length;
+
+      // Progress
+      const pct = ((current + 1) / total * 100).toFixed(0);
+      document.getElementById('progress-fill').style.width = pct + '%';
+      document.getElementById('progress-text').textContent =
+        toArabicNum(current + 1) + ' / ' + toArabicNum(total);
+
+      // Badge & text
+      document.getElementById('q-badge').textContent = 'السؤال ' + toArabicNum(current + 1);
+      document.getElementById('q-text').textContent  = q.text;
+
+      // Options
+      const grid = document.getElementById('options-grid');
+      grid.innerHTML = '';
+      const answered = answers[current] !== null;
+
+      q.options.forEach((opt, i) => {
+        const btn = document.createElement('button');
+        btn.className = 'option-btn';
+        if (answered) {
+          btn.classList.add('answered');
+          if (i === q.correct) btn.classList.add('correct');
+          else if (i === answers[current]) btn.classList.add('wrong');
+        }
+
+        btn.innerHTML = `<span class="option-letter">${letters[i]}</span> ${opt}`;
+        if (!answered) {
+          btn.addEventListener('click', () => selectAnswer(i));
+        }
+        grid.appendChild(btn);
+      });
+
+      // Feedback
+      const fb = document.getElementById('feedback-chip');
+      fb.className = 'feedback-chip';
+      if (answered) {
+        const correct = answers[current] === q.correct;
+        fb.classList.add('show', correct ? 'correct' : 'wrong');
+        document.getElementById('fb-icon').innerHTML = correct
+          ? '<path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>'
+          : '<path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd"/>';
+        document.getElementById('fb-text').textContent = correct
+          ? 'إجابة صحيحة!'
+          : 'إجابة خاطئة – الإجابة الصحيحة: ' + q.options[q.correct];
+      }
+
+      // Nav buttons
+      document.getElementById('btn-prev').disabled = current === 0;
+      const btnNext = document.getElementById('btn-next');
+      btnNext.disabled = !answered;
+      btnNext.textContent = current === total - 1 ? 'عرض النتيجة' : 'التالي';
+      // Add arrow icon
+      btnNext.innerHTML = current === total - 1
+        ? `<svg viewBox="0 0 20 20" fill="currentColor" width="16" height="16"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-8.707l-3-3a1 1 0 00-1.414 1.414L10.586 9H7a1 1 0 100 2h3.586l-1.293 1.293a1 1 0 101.414 1.414l3-3a1 1 0 000-1.414z" clip-rule="evenodd"/></svg> عرض النتيجة`
+        : `التالي <svg viewBox="0 0 20 20" fill="currentColor" width="16" height="16"><path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd"/></svg>`;
+      btnNext.disabled = !answered;
+    }
+
+    function selectAnswer(idx) {
+      if (answers[current] !== null) return;
+      answers[current] = idx;
+      if (idx === questions[current].correct) score++;
+      renderQuestion();
+    }
+
+    function nextQuestion() {
+      if (current < questions.length - 1) {
+        current++;
+        renderQuestion();
+        document.getElementById('question-card').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      } else {
+        showResult();
+      }
+    }
+
+    function prevQuestion() {
+      if (current > 0) {
+        current--;
+        renderQuestion();
+      }
+    }
+
+    /* ── Result ── */
+    function showResult() {
+      showScreen('screen-result');
+
+      // Score number
+      document.getElementById('score-num').textContent = toArabicNum(score);
+
+      // Ring animation
+      const circumference = 2 * Math.PI * 65; // ≈ 408.4
+      const offset = circumference - (score / questions.length) * circumference;
+      const ring = document.getElementById('ring-fill');
+
+      // Color by score
+      let ringColor, titleText, subText;
+      const pct = score / questions.length;
+      if (pct >= 0.8) {
+        ringColor = '#16a34a'; titleText = 'أداء ممتاز!'; subText = 'أجبت على ' + toArabicNum(score) + ' من ' + toArabicNum(questions.length) + ' أسئلة بشكل صحيح';
+      } else if (pct >= 0.5) {
+        ringColor = '#d97706'; titleText = 'أداء جيد'; subText = 'أجبت على ' + toArabicNum(score) + ' من ' + toArabicNum(questions.length) + ' أسئلة بشكل صحيح';
+      } else {
+        ringColor = '#dc2626'; titleText = 'يحتاج تحسينًا'; subText = 'أجبت على ' + toArabicNum(score) + ' من ' + toArabicNum(questions.length) + ' أسئلة بشكل صحيح';
+      }
+
+      ring.style.stroke = ringColor;
+      setTimeout(() => { ring.style.strokeDashoffset = offset; }, 100);
+
+      document.getElementById('result-title').textContent = titleText;
+      document.getElementById('result-sub').textContent   = subText;
+    }
+
+    function showAnalysis() {
+      const box = document.getElementById('analysis-box');
+      const icon = document.getElementById('analysis-icon');
+      const text = document.getElementById('analysis-text');
+      const pct  = score / questions.length;
+
+      box.style.display = '';
+      document.getElementById('btn-analyse').style.display = 'none';
+
+      if (pct >= 0.8) {
+        box.className = 'analysis-box high';
+        icon.innerHTML = '<path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>';
+        text.textContent = 'ممتاز! لديك وعي رقمي جيد جدًا. استمر في تعزيز ثقافة الأمن السيبراني من حولك.';
+      } else if (pct >= 0.5) {
+        box.className = 'analysis-box medium';
+        icon.innerHTML = '<path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/>';
+        text.textContent = 'مستواك جيد وتحتاج لبعض الانتباه. ننصحك بمراجعة المواضيع التي أجبت عليها بشكل خاطئ.';
+      } else {
+        box.className = 'analysis-box low';
+        icon.innerHTML = '<path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/>';
+        text.textContent = 'ننصحك بمراجعة أساسيات الأمن السيبراني. الوعي الرقمي حماية لك ولمن حولك.';
+      }
+
+      box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+  </script>
+
+</body>
+</html>
